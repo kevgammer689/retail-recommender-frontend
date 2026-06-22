@@ -1,46 +1,42 @@
-import { BackendStatus } from './components/BackendStatus'
-import { MetricsSummary } from './components/MetricsSummary'
-import { ModelInfo } from './components/ModelInfo'
-import { RecommendationPanel } from './components/RecommendationPanel'
+import { useState } from 'react'
+import { MetricsPage } from './components/MetricsPage'
+import { StorePage } from './components/StorePage'
+
+type ActiveView = 'store' | 'metrics'
 
 function App() {
+  const [activeView, setActiveView] = useState<ActiveView>('store')
+
   return (
     <div className="app-shell">
       <header className="masthead">
         <div className="brand-lockup">
-          <span className="brand-mark" aria-hidden="true">
-            BS
-          </span>
+          <span className="brand-mark" aria-hidden="true">BS</span>
           <div>
-            <p className="eyebrow">Local recommendation system</p>
+            <p className="eyebrow">Local grocery intelligence</p>
             <h1>Basket Signal</h1>
           </div>
         </div>
-        <p className="masthead-note">
-          A compact operations console for item-to-item product discovery.
-        </p>
+        <nav aria-label="Primary navigation">
+          <button
+            className={activeView === 'store' ? 'active' : ''}
+            type="button"
+            onClick={() => setActiveView('store')}
+          >
+            Store
+          </button>
+          <button
+            className={activeView === 'metrics' ? 'active' : ''}
+            type="button"
+            onClick={() => setActiveView('metrics')}
+          >
+            Metrics
+          </button>
+          <span className="nav-context">{activeView === 'store' ? 'Live catalog' : 'Operations'}</span>
+        </nav>
       </header>
 
-      <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="section-index">01 / Live service</p>
-            <h2>Turn a shopping basket into the next useful suggestion.</h2>
-            <p>
-              Explore the local Instacart recommender, inspect its artifact, and
-              watch operational signals without leaving this page.
-            </p>
-          </div>
-          <BackendStatus />
-        </section>
-
-        <div className="dashboard-grid">
-          <ModelInfo />
-          <MetricsSummary />
-        </div>
-
-        <RecommendationPanel />
-      </main>
+      {activeView === 'store' ? <StorePage /> : <MetricsPage />}
 
       <footer>
         <span>Retail Recommender MLOps</span>
