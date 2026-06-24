@@ -7,6 +7,9 @@ que la imagen permita verificar una certificación orgánica. Las imágenes
 generadas son placeholders originales del proyecto, creados sin marcas,
 empaques, logos ni texto promocional.
 
+Los SVG de `placeholders/` son ilustraciones originales del proyecto, creadas
+localmente y sin recursos visuales de terceros.
+
 | Producto | Archivo | Fuente | Autor | Licencia | URL de origen |
 | --- | --- | --- | --- | --- | --- |
 | Banana | `banana.webp` | Placeholder generado con OpenAI | OpenAI / proyecto local | Imagen original generada para este proyecto; sin fuente de terceros | No aplica |
@@ -22,4 +25,3 @@ empaques, logos ni texto promocional.
 | Strawberries | `strawberries.webp` | Placeholder generado con OpenAI | OpenAI / proyecto local | Imagen original generada para este proyecto; sin fuente de terceros | No aplica |
 | Cucumber Kirby | `cucumber-kirby.webp` | Placeholder generado con OpenAI | OpenAI / proyecto local | Imagen original generada para este proyecto; sin fuente de terceros | No aplica |
 | Organic Fuji Apple | `organic-fuji-apple.webp` | Placeholder generado con OpenAI | OpenAI / proyecto local | Imagen original generada para este proyecto; sin fuente de terceros | No aplica |
-

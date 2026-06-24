@@ -5,12 +5,15 @@ Demo local en React, Vite y TypeScript para consumir la API FastAPI de
 
 ## Experiencia
 
-- **Store:** catálogo local de 13 productos con imágenes, filtros por categoría,
-  carrito y hasta cinco recomendaciones del modelo.
+- **Products:** catálogo local de 65 productos con imágenes y filtros por
+  categoría.
+- **Cart:** productos seleccionados y hasta tres recomendaciones del modelo.
 - **Metrics:** estado del backend, información del artifact y métricas
   operativas.
 - Las imágenes viven en `public/product-images/` y sus licencias están
   documentadas en `public/product-images/ATTRIBUTIONS.md`.
+- Los productos sin fotografía específica usan placeholders SVG reutilizables
+  por categoría en `public/product-images/placeholders/`.
 - El catálogo demo está definido en `src/data/sampleProducts.ts`.
 
 El frontend no entrena modelos ni accede directamente a PostgreSQL.

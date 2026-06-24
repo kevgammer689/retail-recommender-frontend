@@ -4,16 +4,20 @@ type ProductGridProps = {
   products: SampleProduct[]
   cartProductIds: number[]
   onAdd: (productId: number) => void
-  onRemove: (productId: number) => void
 }
 
-export function ProductGrid({ products, cartProductIds, onAdd, onRemove }: ProductGridProps) {
+export function ProductGrid({
+  products,
+  cartProductIds,
+  onAdd,
+}: ProductGridProps) {
   const cartSet = new Set(cartProductIds)
 
   return (
     <div className="product-grid">
       {products.map((product) => {
         const isInCart = cartSet.has(product.productId)
+
         return (
           <article className="product-card" key={product.productId}>
             <div className="product-image-wrap">
@@ -24,11 +28,12 @@ export function ProductGrid({ products, cartProductIds, onAdd, onRemove }: Produ
               <p className="product-id">Product #{product.productId}</p>
               <h3>{product.name}</h3>
               <button
-                className={isInCart ? 'secondary-button' : 'primary-button'}
+                className={isInCart ? 'in-cart-button' : 'primary-button'}
                 type="button"
-                onClick={() => isInCart ? onRemove(product.productId) : onAdd(product.productId)}
+                disabled={isInCart}
+                onClick={() => onAdd(product.productId)}
               >
-                {isInCart ? 'Remove from basket' : 'Add to basket'}
+                {isInCart ? 'In cart' : 'Add to cart'}
               </button>
             </div>
           </article>
