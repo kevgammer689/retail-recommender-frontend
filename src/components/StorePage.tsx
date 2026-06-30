@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { sampleProducts } from '../data/sampleProducts'
 import { ProductGrid } from './ProductGrid'
 
-const ALL_CATEGORIES = 'All'
+const ALL_CATEGORIES = 'Todas'
 
 type StorePageProps = {
   cartProductIds: number[]
@@ -32,23 +32,23 @@ export function StorePage({
     <main>
       <section className="products-intro">
         <div>
-          <p className="eyebrow">Demo catalog</p>
-          <h1>Choose products for your basket.</h1>
+          <p className="eyebrow">Catálogo demo</p>
+          <h1>Elige productos para tu carrito.</h1>
           <p>
-            Add a few grocery items, then open your cart to see what the local
-            recommendation model suggests next.
+            Agrega algunos productos de supermercado y luego abre el carrito
+            para ver qué recomienda el modelo local.
           </p>
         </div>
-        <span className="catalog-count">{sampleProducts.length} products</span>
+        <span className="catalog-count">{sampleProducts.length} productos</span>
       </section>
 
       <section className="catalog-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Products</p>
-            <h2>Browse the catalog</h2>
+            <p className="eyebrow">Productos</p>
+            <h2>Explora el catálogo</h2>
           </div>
-          <div className="category-filters" aria-label="Filter by category">
+          <div className="category-filters" aria-label="Filtrar por categoría">
             {categories.map((category) => (
               <button
                 className={activeCategory === category ? 'active' : ''}
@@ -72,7 +72,7 @@ export function StorePage({
         <div className="cart-cta">
           <span>
             <strong>{cartProductIds.length}</strong>
-            {cartProductIds.length === 1 ? ' product in cart' : ' products in cart'}
+            {cartProductIds.length === 1 ? ' producto en el carrito' : ' productos en el carrito'}
           </span>
           <button type="button" onClick={onOpenCart}>Ir al carrito</button>
         </div>

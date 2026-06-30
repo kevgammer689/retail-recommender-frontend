@@ -10,12 +10,12 @@ function parseProductIds(value: string) {
     .filter(Boolean)
 
   if (rawIds.length === 0) {
-    throw new Error('Enter at least one product ID.')
+    throw new Error('Ingresa al menos un ID de producto.')
   }
 
   const ids = rawIds.map(Number)
   if (ids.some((id) => !Number.isInteger(id) || id <= 0)) {
-    throw new Error('Product IDs must be positive integers separated by commas.')
+    throw new Error('Los IDs de producto deben ser enteros positivos separados por comas.')
   }
 
   return [...new Set(ids)]
@@ -35,7 +35,7 @@ export function RecommendationPanel() {
     try {
       const cartIds = parseProductIds(cartInput)
       if (!Number.isInteger(topK) || topK <= 0) {
-        throw new Error('Top K must be a positive integer.')
+        throw new Error('Top K debe ser un entero positivo.')
       }
 
       setLoading(true)
@@ -48,7 +48,7 @@ export function RecommendationPanel() {
         ),
       })
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Recommendation failed.')
+      setError(reason instanceof Error ? reason.message : 'Falló la recomendación.')
     } finally {
       setLoading(false)
     }
@@ -58,17 +58,17 @@ export function RecommendationPanel() {
     <section className="panel recommendation-panel">
       <div className="recommendation-header">
         <div>
-          <p className="panel-kicker">Basket explorer</p>
-          <h3>Find the next product.</h3>
+          <p className="panel-kicker">Explorador de carrito</p>
+          <h3>Encuentra el siguiente producto.</h3>
           <p>
-            Enter product IDs from the Instacart catalog. The model combines
-            item-to-item signals across the full basket.
+            Ingresa IDs de productos del catálogo Instacart. El modelo combina
+            señales item-item para todo el carrito.
           </p>
         </div>
 
         <form className="recommendation-form" onSubmit={handleSubmit}>
           <label>
-            Product IDs
+            IDs de producto
             <input
               value={cartInput}
               onChange={(event) => setCartInput(event.target.value)}
@@ -86,7 +86,7 @@ export function RecommendationPanel() {
             />
           </label>
           <button className="primary-button" type="submit" disabled={loading}>
-            {loading ? 'Calculating…' : 'Get recommendations'}
+            {loading ? 'Calculando...' : 'Obtener recomendaciones'}
           </button>
         </form>
       </div>
@@ -94,12 +94,12 @@ export function RecommendationPanel() {
       <div className="results" aria-live="polite">
         {error && <p className="error-message">{error}</p>}
         {!error && !result && (
-          <p className="empty">Submit the sample basket to inspect recommendations.</p>
+          <p className="empty">Envía el carrito de ejemplo para revisar recomendaciones.</p>
         )}
         {result && (
           <>
             <div className="result-section">
-              <p className="table-label">Cart products</p>
+              <p className="table-label">Productos del carrito</p>
               <div className="product-chips">
                 {result.cart_products.map((product) => (
                   <span className="product-chip" key={product.product_id}>
@@ -111,20 +111,20 @@ export function RecommendationPanel() {
 
             <div className="result-section">
               <p className="table-label">
-                Recommendations · {result.recommendations.length} results
+                Recomendaciones · {result.recommendations.length} resultados
               </p>
               {result.recommendations.length === 0 ? (
-                <p className="empty">No recommendations were found for this basket.</p>
+                <p className="empty">No se encontraron recomendaciones para este carrito.</p>
               ) : (
                 <div className="table-wrap">
                   <table>
                     <thead>
                       <tr>
-                        <th>Rank</th>
-                        <th>Product</th>
+                        <th>Ranking</th>
+                        <th>Producto</th>
                         <th>Score</th>
-                        <th>Cooccurrence</th>
-                        <th>Matched cart items</th>
+                        <th>Coocurrencia</th>
+                        <th>Productos del carrito coincidentes</th>
                       </tr>
                     </thead>
                     <tbody>

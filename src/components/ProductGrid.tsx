@@ -25,7 +25,7 @@ export function ProductGrid({
               <span className="category-badge">{product.category}</span>
             </div>
             <div className="product-card-body">
-              <p className="product-id">Product #{product.productId}</p>
+              <p className="product-id">Producto #{product.productId}</p>
               <h3>{product.name}</h3>
               <button
                 className={isInCart ? 'in-cart-button' : 'primary-button'}
@@ -33,7 +33,7 @@ export function ProductGrid({
                 disabled={isInCart}
                 onClick={() => onAdd(product.productId)}
               >
-                {isInCart ? 'In cart' : 'Add to cart'}
+                {isInCart ? 'En el carrito' : 'Agregar al carrito'}
               </button>
             </div>
           </article>

@@ -19,7 +19,7 @@ export function RecommendedProducts({
   onAdd,
 }: RecommendedProductsProps) {
   if (loading) {
-    return <p className="recommendation-message">Finding the best matches…</p>
+    return <p className="recommendation-message">Buscando las mejores coincidencias...</p>
   }
   if (error) {
     return <p className="recommendation-message error-message">{error}</p>
@@ -27,7 +27,7 @@ export function RecommendedProducts({
   if (recommendations.length === 0) {
     return (
       <p className="recommendation-message">
-        No recommendations were found for this cart.
+        No se encontraron recomendaciones para este carrito.
       </p>
     )
   }
@@ -41,6 +41,7 @@ export function RecommendedProducts({
           (product) =>
             product.productId === recommendation.recommended_product_id,
         )
+        const displayName = localProduct?.name ?? recommendation.product_name
         const canAdd =
           Boolean(localProduct) &&
           !cartSet.has(recommendation.recommended_product_id)
@@ -54,7 +55,7 @@ export function RecommendedProducts({
               {String(index + 1).padStart(2, '0')}
             </span>
             {localProduct ? (
-              <img src={localProduct.imagePath} alt={recommendation.product_name} />
+              <img src={localProduct.imagePath} alt={displayName} />
             ) : (
               <img
                 className="image-placeholder"
@@ -64,20 +65,20 @@ export function RecommendedProducts({
             )}
             <div className="recommendation-card-body">
               <p className="product-id">
-                Product #{recommendation.recommended_product_id}
+                Producto #{recommendation.recommended_product_id}
               </p>
-              <h3>{recommendation.product_name}</h3>
+              <h3>{displayName}</h3>
               <dl>
                 <div>
                   <dt>Score</dt>
                   <dd>{recommendation.score.toFixed(4)}</dd>
                 </div>
                 <div>
-                  <dt>Cart matches</dt>
+                  <dt>Coincidencias del carrito</dt>
                   <dd>{recommendation.matched_cart_products}</dd>
                 </div>
                 <div>
-                  <dt>Cooccurrence</dt>
+                  <dt>Coocurrencia</dt>
                   <dd>{recommendation.cooccurrence_count.toLocaleString()}</dd>
                 </div>
               </dl>
@@ -87,7 +88,7 @@ export function RecommendedProducts({
                   type="button"
                   onClick={() => onAdd(recommendation.recommended_product_id)}
                 >
-                  Add to cart
+                  Agregar al carrito
                 </button>
               )}
             </div>

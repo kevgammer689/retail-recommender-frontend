@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, type MetricsResponse } from '../api/client'
 
 function formatMetric(value: number | null, digits = 1) {
-  return value === null ? 'No data' : value.toFixed(digits)
+  return value === null ? 'Sin datos' : value.toFixed(digits)
 }
 
 export function MetricsSummary() {
@@ -32,36 +32,36 @@ export function MetricsSummary() {
     <section className="panel">
       <div className="panel-heading">
         <div>
-          <p className="panel-kicker">Operations</p>
-          <h3>Request metrics</h3>
+          <p className="panel-kicker">Operaciones</p>
+          <h3>Métricas de requests</h3>
         </div>
         <button className="text-button" type="button" onClick={refreshMetrics}>
-          Refresh
+          Actualizar
         </button>
       </div>
 
       {error && <p className="error-message">{error}</p>}
-      {loading && !metrics && <p className="loading">Loading metrics…</p>}
+      {loading && !metrics && <p className="loading">Cargando métricas...</p>}
       {metrics && (
         <div className="metric-grid">
           <div className="metric">
-            <span className="metric-label">Total requests</span>
+            <span className="metric-label">Requests totales</span>
             <strong>{metrics.total_requests}</strong>
           </div>
           <div className="metric">
-            <span className="metric-label">Average latency</span>
+            <span className="metric-label">Latencia promedio</span>
             <strong>{formatMetric(metrics.avg_latency_ms)} ms</strong>
           </div>
           <div className="metric">
-            <span className="metric-label">Average recommendations</span>
+            <span className="metric-label">Promedio de recomendaciones</span>
             <strong>{formatMetric(metrics.avg_recommendation_count)}</strong>
           </div>
           <div className="metric">
-            <span className="metric-label">Last request</span>
+            <span className="metric-label">Último request</span>
             <strong>
               {metrics.last_request_at
-                ? new Date(metrics.last_request_at).toLocaleString()
-                : 'No data'}
+                ? new Date(metrics.last_request_at).toLocaleString('es-CO')
+                : 'Sin datos'}
             </strong>
           </div>
         </div>

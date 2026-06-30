@@ -6,11 +6,11 @@ export function MetricsPage() {
   return (
     <main>
       <section className="metrics-intro">
-        <p className="eyebrow">System operations</p>
-        <h1>Model and service signals.</h1>
+        <p className="eyebrow">Operación del sistema</p>
+        <h1>Señales del modelo y del servicio.</h1>
         <p>
-          Inspect backend availability, artifact coverage, and request metrics
-          for the local recommendation stack.
+          Revisa la disponibilidad del backend, la cobertura del artifact y las
+          métricas de requests del stack local de recomendación.
         </p>
       </section>
       <div className="metrics-layout">

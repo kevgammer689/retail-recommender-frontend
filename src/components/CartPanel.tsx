@@ -85,15 +85,15 @@ export function CartPanel({
     <main>
       <div className="cart-page-heading">
         <button className="back-button" type="button" onClick={onBack}>
-          ← Back to products
+          ← Volver a productos
         </button>
         <div>
-          <p className="eyebrow">Your cart</p>
-          <h1>{cartProducts.length} {cartProducts.length === 1 ? 'product' : 'products'}</h1>
+          <p className="eyebrow">Tu carrito</p>
+          <h1>{cartProducts.length} {cartProducts.length === 1 ? 'producto' : 'productos'}</h1>
         </div>
         {cartProducts.length > 0 && (
           <button className="text-button" type="button" onClick={clearCart}>
-            Clear cart
+            Vaciar carrito
           </button>
         )}
       </div>
@@ -101,10 +101,10 @@ export function CartPanel({
       <section className="cart-products-section">
         {cartProducts.length === 0 ? (
           <div className="empty-cart">
-            <h2>Your cart is empty.</h2>
-            <p>Add products to start building a basket.</p>
+            <h2>Tu carrito está vacío.</h2>
+            <p>Agrega productos para empezar a construir tu carrito.</p>
             <button className="primary-button" type="button" onClick={onBack}>
-              Browse products
+              Ver productos
             </button>
           </div>
         ) : (
@@ -115,10 +115,10 @@ export function CartPanel({
                 <div>
                   <span>{product.category}</span>
                   <h2>{product.name}</h2>
-                  <p>Product #{product.productId}</p>
+                  <p>Producto #{product.productId}</p>
                 </div>
                 <button type="button" onClick={() => removeProduct(product.productId)}>
-                  Remove
+                  Quitar
                 </button>
               </li>
             ))}
@@ -129,14 +129,14 @@ export function CartPanel({
       <section className="recommendations-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Basket signal</p>
-            <h2>Recommended for your cart</h2>
+            <p className="eyebrow">Señal del carrito</p>
+            <h2>Recomendaciones para tu carrito</h2>
           </div>
-          <p className="section-note">Up to 3 model-ranked products</p>
+          <p className="section-note">Hasta 3 productos rankeados por el modelo</p>
         </div>
         {cartProductIds.length === 0 ? (
           <p className="recommendation-message">
-            Agrega productos para recibir recomendaciones.
+            Agrega productos al carrito para recibir recomendaciones.
           </p>
         ) : (
           <RecommendedProducts

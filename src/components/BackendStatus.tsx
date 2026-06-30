@@ -5,7 +5,7 @@ type Status = 'loading' | 'online' | 'offline'
 
 export function BackendStatus() {
   const [status, setStatus] = useState<Status>('loading')
-  const [message, setMessage] = useState('Checking the FastAPI service…')
+  const [message, setMessage] = useState('Verificando el servicio FastAPI...')
 
   useEffect(() => {
     api
@@ -14,8 +14,8 @@ export function BackendStatus() {
         setStatus(response.status === 'ok' ? 'online' : 'offline')
         setMessage(
           response.status === 'ok'
-            ? `${response.service} is accepting requests.`
-            : 'The backend returned an unexpected health status.',
+            ? `${response.service} estÃ¡ aceptando requests.`
+            : 'El backend devolviÃ³ un estado de health inesperado.',
         )
       })
       .catch((error: Error) => {
@@ -28,13 +28,13 @@ export function BackendStatus() {
     <aside className="panel status-panel" aria-live="polite">
       <div className={`status-orb ${status === 'online' ? 'online' : ''}`} />
       <div>
-        <p className="panel-kicker">Backend status</p>
+        <p className="panel-kicker">Estado del backend</p>
         <h3>
           {status === 'loading'
-            ? 'Checking'
+            ? 'Verificando'
             : status === 'online'
-              ? 'Online'
-              : 'Unavailable'}
+              ? 'En línea'
+              : 'No disponible'}
         </h3>
         <p>{message}</p>
       </div>
